@@ -1,0 +1,180 @@
+// Small livestock shelter. Sheep at grounds scale for meat and wool.
+requires [capability("capability.invoke")];
+
+let m_pad = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.4500,0.0000,-1.5500],[2.4500,0.0000,-1.5500],[2.4500,0.0000,1.5500],[-2.4500,0.0000,1.5500]],[[-2.4500,0.0600,-1.5500],[2.4500,0.0600,-1.5500],[2.4500,0.0600,1.5500],[-2.4500,0.0600,1.5500]]],interpolation:"linear",caps:true});
+let m_bk = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.2500,0.0600,1.2800],[2.2500,0.0600,1.2800],[2.2500,0.0600,1.4200],[-2.2500,0.0600,1.4200]],[[-2.2500,1.4500,1.2800],[2.2500,1.4500,1.2800],[2.2500,1.4500,1.4200],[-2.2500,1.4500,1.4200]]],interpolation:"linear",caps:true});
+let m_rf = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.3500,1.1500,1.5000],[2.3500,1.1500,1.5000],[2.3500,1.2100,1.5000],[-2.3500,1.2100,1.5000]],[[-2.3500,1.7200,-0.1500],[2.3500,1.7200,-0.1500],[2.3500,1.7800,-0.1500],[-2.3500,1.7800,-0.1500]]],interpolation:"linear",caps:true});
+let m_p0 = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.0900,0.0600,-0.0500],[-2.1076,0.0600,-0.0076],[-2.1500,0.0600,0.0100],[-2.1924,0.0600,-0.0076],[-2.2100,0.0600,-0.0500],[-2.1924,0.0600,-0.0924],[-2.1500,0.0600,-0.1100],[-2.1076,0.0600,-0.0924]],[[-2.0900,1.1800,-0.0500],[-2.1076,1.1800,-0.0076],[-2.1500,1.1800,0.0100],[-2.1924,1.1800,-0.0076],[-2.2100,1.1800,-0.0500],[-2.1924,1.1800,-0.0924],[-2.1500,1.1800,-0.1100],[-2.1076,1.1800,-0.0924]]],interpolation:"linear",caps:true});
+let m_p1 = capability.invoke("hypermedia.manifold.loft", {sections:[[[2.2100,0.0600,-0.0500],[2.1924,0.0600,-0.0076],[2.1500,0.0600,0.0100],[2.1076,0.0600,-0.0076],[2.0900,0.0600,-0.0500],[2.1076,0.0600,-0.0924],[2.1500,0.0600,-0.1100],[2.1924,0.0600,-0.0924]],[[2.2100,1.1800,-0.0500],[2.1924,1.1800,-0.0076],[2.1500,1.1800,0.0100],[2.1076,1.1800,-0.0076],[2.0900,1.1800,-0.0500],[2.1076,1.1800,-0.0924],[2.1500,1.1800,-0.1100],[2.1924,1.1800,-0.0924]]],interpolation:"linear",caps:true});
+let m_tr = capability.invoke("hypermedia.manifold.loft", {sections:[[[-0.8500,0.0600,-1.3500],[0.8500,0.0600,-1.3500],[0.8500,0.0600,-0.9500],[-0.8500,0.0600,-0.9500]],[[-0.8500,0.3200,-1.3500],[0.8500,0.3200,-1.3500],[0.8500,0.3200,-0.9500],[-0.8500,0.3200,-0.9500]]],interpolation:"linear",caps:true});
+let m_hay = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.8500,0.0600,0.8500],[-0.5500,0.0600,0.8500],[-0.5500,0.0600,1.2200],[-1.8500,0.0600,1.2200]],[[-1.8500,0.5500,0.8500],[-0.5500,0.5500,0.8500],[-0.5500,0.5500,1.2200],[-1.8500,0.5500,1.2200]]],interpolation:"linear",caps:true});
+
+let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {title:"Small livestock shelter",parts:[{key:"pad",mesh:m_pad,semantic_id:"made:FoundationSlab#pad",color:[0.620,0.600,0.540,1.000],roughness:0.82,metallic:0.04,shading:"smooth"},{key:"back",parent:"pad",mesh:m_bk,semantic_id:"made:ShelterWall#back",color:[0.520,0.340,0.180,1.000],roughness:0.62,metallic:0.05,shading:"smooth"},{key:"roof",parent:"back",mesh:m_rf,semantic_id:"made:LeanToRoof#roof",color:[0.220,0.420,0.460,1.000],roughness:0.5,metallic:0.28,shading:"smooth"},{key:"post_0",parent:"pad",mesh:m_p0,semantic_id:"made:ShelterPost#post_0",color:[0.520,0.340,0.180,1.000],roughness:0.62,metallic:0.05,shading:"smooth"},{key:"post_1",parent:"pad",mesh:m_p1,semantic_id:"made:ShelterPost#post_1",color:[0.520,0.340,0.180,1.000],roughness:0.62,metallic:0.05,shading:"smooth"},{key:"trough",parent:"pad",mesh:m_tr,semantic_id:"made:WaterTrough#trough",color:[0.420,0.440,0.460,1.000],roughness:0.38,metallic:0.45,shading:"smooth"},{key:"hay",parent:"pad",mesh:m_hay,semantic_id:"made:HayRack#hay",color:[0.720,0.620,0.280,1.000],roughness:0.78,metallic:0.02,shading:"smooth"}]});
+
+let frame_mesh = capability.invoke("hypermedia.manifold.simplify", {
+    mesh: assembly.mesh, mode: "decimate", target_triangles: 4800, max_error: 0.0140
+});
+let unwrapped = capability.invoke("hypermedia.surface.unwrap_slim", { mesh: frame_mesh, iterations: 6 });
+let mikkt = capability.invoke("hypermedia.surface.compute_mikktspace", { mesh: frame_mesh, uvs: unwrapped.uvs });
+let surface_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
+    side: 512, seed: 32026, tint: [0.6200,0.5200,0.3200], contrast: 0.24, relief: 0.005,
+    bands: [18, 4], band_strength: 0.28, roughness: 0.68, metallic: 0.05
+});
+let surface_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
+    colour: surface_maps.colour, normal: surface_maps.normal, orm: surface_maps.orm
+});
+let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
+    closure: "principled_v2", base_color: [0.6200,0.5200,0.3200],
+    roughness: 0.68, metallic: 0.05, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
+});
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
+    mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
+    colour_map: surface_pbr_set.colour, normal_map: surface_pbr_set.normal, orm_map: surface_pbr_set.orm,
+    albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter", topology: true, spatial_index: true
+});
+
+let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: pbr_base,
+    joints: [
+        { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_structural_datum", swing_twist_rad: [0.05, 0.05, -0.05, 0.05], solver_regime: 0, bone_length_m: 0.612, segment_mass_kg: 552.0, epistemic_tier: 1, confidence_q8: 250 },
+        { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_primary_mechanism", parent: 0, swing_twist_rad: [0.65, 0.65, -1.57, 1.57], solver_regime: 1, bone_length_m: 0.93, segment_mass_kg: 230.0, epistemic_tier: 1, confidence_q8: 245 },
+        { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_service_port_or_socket", parent: 0, swing_twist_rad: [0.25, 0.25, -0.52, 0.52], solver_regime: 1, bone_length_m: 1.225, segment_mass_kg: 138.0, epistemic_tier: 1, confidence_q8: 245 }
+    ]
+});
+let rig_binds = [
+    { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_structural_datum", world_position_m: [0.0, 0.0, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_primary_mechanism", world_position_m: [0.0, 0.963, 1.078], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_service_port_or_socket", world_position_m: [0.682, 0.525, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] }
+];
+let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 6.615, actor_group_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter"
+});
+let skinned = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 6.615, actor_group_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter",
+    morph_targets: [
+        {
+            iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#morph_operational_deployment",
+            deltas: [{ vertex: 0, position_m: [0.0, 0.035, 0.08] }, { vertex: 1, position_m: [0.0, 0.0262, 0.0] }]
+        },
+        {
+            iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#morph_thermal_and_service_load",
+            deltas: [{ vertex: 2, position_m: [0.0, -0.0088, 0.0] }]
+        }
+    ]
+});
+let pheno_compact = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 846.4, rest_height_m: 1.75,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: -0.0262, initial_spring_velocity_m_s: 0.0
+});
+let pheno_heavy = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 993.6, rest_height_m: 1.75,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: 0.021, initial_spring_velocity_m_s: 0.0
+});
+let eont_10d = capability.invoke("qualia.manifold.compile_ssm1_and_eont_affordances", {
+    source: skl2.container_10d,
+    taxon_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter",
+    envelope: {
+        length_m: [2.45, 9.8],
+        width_m: [1.55, 6.2],
+        height_m: [0.875, 3.5],
+        mass_kg: [368.0, 2300.0]
+    },
+    frame_mass_kg: 920.0,
+    phenotypes: [
+        { mesh: base_skin.mesh, mass_kg: 920.0 },
+        { mesh: pheno_compact.mesh, mass_kg: 846.4 },
+        { mesh: pheno_heavy.mesh, mass_kg: 993.6 }
+    ],
+    mode_count: 2,
+    affordances: [
+        { action_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#act_shelter_gate_swing", anchor_joint_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_primary_mechanism", capability_iri: "https://qualia.poiesis.org/ontology#MechanismActuation", topic_iri: "https://qualia.poiesis.org/topic/shelter_gate_swing", category: "physical" },
+        { action_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#act_hay_rack_pivot", anchor_joint_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_structural_datum", capability_iri: "https://qualia.poiesis.org/ontology#StewardInspection", topic_iri: "https://qualia.poiesis.org/topic/hay_rack_pivot", category: "sensing" },
+        { action_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#act_bind_stocking_socket", anchor_joint_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#joint_service_port_or_socket", capability_iri: "https://qualia.poiesis.org/ontology#StockingSocketBind", topic_iri: "https://qualia.poiesis.org/topic/shelter_bedding_and_trough_socket", category: "physical" }
+    ],
+    developmental_keyframes: [
+        { age_days: 0.0, stage: 1, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 1.0 },
+        { age_days: 3650.0, stage: 2, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.98 },
+        { age_days: 10950.0, stage: 3, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.95 }
+    ]
+});
+let gtop_res = capability.invoke("qualia.topology.harbour_gtop_geometry_graphs", {
+    source: base_skin.mesh,
+    geometry_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#gtop",
+    metric_regime: "Euclidean",
+    graphs: [
+        {
+            graph_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#spatial_ports_clearances_and_sockets",
+            role: "SemanticOverlay",
+            morphology: "DirectedMultigraph",
+            anchors: [
+                { domain: "Vertex", cell_index: 0 },
+                { domain: "Vertex", cell_index: 1 },
+                { domain: "Vertex", cell_index: 2 }
+            ],
+            edges: []
+        }
+    ]
+});
+
+let xpbd_state = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
+    bodies: [
+        { id: "foundation_datum", position: [0.0, 0.0, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.4, inv_mass: 0.0 },
+        { id: "primary_mechanism", position: [0.0, 0.875, 0.0], velocity: [0.01, 0.0, 0.0], radius: 0.35, inv_mass: 0.00109 }
+    ],
+    area_override: { bounds_min: [-25.0, -2.0, -25.0], bounds_max: [25.0, 25.0, 25.0], gravity: [0.0, -9.81, 0.0], linear_damping: 0.22, wind: [0.5, 0.0, 0.2] },
+    dt: 0.015625, steps: 6, substeps: 4, ground_y: 0.0
+});
+let nla_eval = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
+    strips: [
+        { name: "shelter_gate_swing", start_time: 0.0, end_time: 1.2, weight: 1.0, blend_mode: "replace", start_val: [0.0, 0.0, 0.0], end_val: [0.0, 0.12, 0.0], transition: "sine" },
+        { name: "hay_rack_pivot", start_time: 0.3, end_time: 1.5, weight: 0.8, blend_mode: "add", start_val: [0.0, 0.0, 0.0], end_val: [0.05, 0.0, 0.0], transition: "cubic" }
+    ],
+    eval_time: 0.6
+});
+let ik_chain = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
+    root: [0.0, 0.1, 0.0], target: [0.25, 0.55, 0.25], pole: [0.0, 1.0, 0.0], upper_length: 0.45, lower_length: 0.42
+});
+let motor_fti = capability.invoke("hypermedia.kinetics.interpolate_motor_fti", {
+    prev_position: [0.0, 0.0, 0.0], prev_rotation: [0.0, 0.0, 0.0, 1.0],
+    curr_position: [0.01, 0.0, 0.02], curr_rotation: [0.0, 0.0436, 0.0, 0.9990], alpha: 0.5, teleport: false
+});
+
+let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 1800, max_error: 0.0350 });
+let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 650, max_error: 0.0840 });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#lod1", topology: true, spatial_index: true });
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/small-livestock-shelter#lod2", topology: true, spatial_index: true });
+
+let material_m64 = capability.invoke("hypermedia.geodesy.compile_m64", {
+    origin_lat_lon: [-35.326, 148.950], base_elevation_m: 535.0, grid_side: 16, record_mode: "strata",
+    strokes: [
+        { op: "raise", x: 8.0, y: 8.0, radius: 5.5, strength: 0.18, falloff: "gaussian" },
+        { op: "smooth", x: 8.0, y: 8.0, radius: 7.0, strength: 0.32, falloff: "gaussian" }
+    ]
+});
+let field_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-2.0, -0.5, -2.0], voxel_size: 1.0, grid_dims: [4, 4, 4], epoch_s: 1732060800.0,
+    sources: [{ position: [0.0, 1.2, 0.0], e_amplitude: [8.0, 7.5, 6.0], wavelength_nm: 555.0, phase: 0.0, stokes: [0.15, 0.05, 0.0] }],
+    dipoles: [{ position: [0.0, 0.6, 0.0], dipole_moment: [0.02, 0.03, 0.01], carrier_hz: 2400000000.0, potential_v: 24.0, label: "telemetry_and_power_bus" }],
+    constitutive: { epsilon_r: 5.8, mu_r: 1.0, conductivity_s_per_m: 0.038, model: "made_world_engineered_assembly", label: "small-livestock-shelter EMF" }
+});
+let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", { emf: field_emf, axis: "z", slice_index: 2, width: 256, height: 256, exposure: 1.4 });
+let spectral_slice_png = capability.invoke("hypermedia.radiance.encode_rgba_png", { image: spectral_slice });
+
+let mut asset = { files: [
+    { key: "small-livestock-shelter.10d", resource: eont_10d.container_10d },
+    { key: "small-livestock-shelter-pbr.10d", resource: eont_10d.container_10d },
+    { key: "lods/lod0.10d", resource: skinned.container_10d },
+    { key: "lods/lod1.10d", resource: lod1_10d },
+    { key: "lods/lod2.10d", resource: lod2_10d },
+    { key: "small-livestock-shelter-gtop.q42", resource: gtop_res.gtop },
+    { key: "small-livestock-shelter-material.m64", resource: material_m64 },
+    { key: "small-livestock-shelter-field.emf", resource: field_emf },
+    { key: "surface-albedo.png", resource: surface_pbr_set.colour },
+    { key: "surface-normal.png", resource: surface_pbr_set.normal },
+    { key: "surface-orm.png", resource: surface_pbr_set.orm },
+    { key: "spectral-slice.png", resource: spectral_slice_png },
+    { key: "turnaround.png", resource: assembly.turntable_png },
+    { key: "blueprint.svg", resource: assembly.blueprint_svg }
+] };
