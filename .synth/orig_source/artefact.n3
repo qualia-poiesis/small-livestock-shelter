@@ -114,7 +114,7 @@ part:trough a made:WaterTrough , made:Component ;
     rdfs:label "Trough"@en ;
     made:jointKind "fixed" .
 
-part:sheep_0 a made:Sheep , made:Component ;
+part:sheep_0 a poiesis:SheepSocketRole , made:Component ;
     rdfs:label "Sheep"@en ;
     made:jointKind "fixed" .
 
