@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 39616,
-    "path": "\\\\?\\C:\\github\\poiesis\\small-livestock-shelter\\dist\\small-livestock-shelter.10d",
+    "path": "\\/?/<workspace>/poiesis/small-livestock-shelter/dist/small-livestock-shelter.10d",
     "sha256": "0a0da6ed8a11c8524454cf169130eecdebc52afb4bc915659b6fbe625931b8aa"
   },
   "textures": {

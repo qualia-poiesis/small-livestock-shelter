@@ -148,7 +148,7 @@ design:CostShape a sh:NodeShape ;
     <http://purl.org/dc/terms/creator> "Timothy Charles Holborn" ;
     <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by-nc-nd/4.0/> .
 <https://qualia.poiesis.org/entities/small-livestock-shelter> poiesis:hasStockingSocket <https://qualia.poiesis.org/entities/small-livestock-shelter#shelter_bedding_and_trough_socket> ;
-    poiesis:admitsBiosphereTwin <https://ecopunk.org/entity/taxa/ovis-aries> .
+    poiesis:admitsBiosphereTwin <https://ns.civics.au/eco-intent/entity/taxa/ovis-aries> .
 
 {
     ?enclosure poiesis:hasStockingSocket ?sock ;
