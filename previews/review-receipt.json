@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 43712,
-    "path": "\\\\?\\C:\\github\\poiesis\\small-livestock-shelter\\dist\\small-livestock-shelter.10d",
+    "path": "small-livestock-shelter/dist/small-livestock-shelter.10d",
     "sha256": "c1f75ffaf9b58c9f3e6dfad0a8e9dcf028f26c76ecf1c03b76182d473fb7be7d"
   },
   "textures": {
     "asset_key": "outputs/small-livestock-shelter.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\poiesis\\small-livestock-shelter\\dist\\small-livestock-shelter.hmc",
+    "hmc_path": "small-livestock-shelter/dist/small-livestock-shelter.hmc",
     "hmc_sha256": "e081710e0579995edd9ee38011678db536e8f87f59632b07453f3cc7e9830ac2",
     "requested": 0,
     "resident": 0
