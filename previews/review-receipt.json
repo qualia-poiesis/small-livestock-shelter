@@ -19,7 +19,7 @@
       0.8899999856948853,
       0.0
     ],
-    "colors": "canonical-SurfaceReading",
+    "colors": "absent-renderer-default",
     "field_representation": "QuantizedMesh",
     "holo_segment_count": 24,
     "lighting": {
@@ -42,7 +42,7 @@
         0.40824830532073975
       ]
     },
-    "materials": "canonical-MAT1",
+    "materials": "canonical-MAT5",
     "normals": "authored",
     "requested_camera_distance": 8.558733940124512,
     "screen_space_ao_available": true,
@@ -60,16 +60,21 @@
   "schema": "synth.native-10d-preview/v1",
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
-    "bytes": 39616,
-    "path": "\\/?/<workspace>/poiesis/small-livestock-shelter/dist/small-livestock-shelter.10d",
-    "sha256": "0a0da6ed8a11c8524454cf169130eecdebc52afb4bc915659b6fbe625931b8aa"
+    "bytes": 43712,
+    "path": "\\\\?\\C:\\github\\poiesis\\small-livestock-shelter\\dist\\small-livestock-shelter.10d",
+    "sha256": "c1f75ffaf9b58c9f3e6dfad0a8e9dcf028f26c76ecf1c03b76182d473fb7be7d"
   },
   "textures": {
-    "status": "no HMC supplied; renderer fallback textures may be used"
+    "asset_key": "outputs/small-livestock-shelter.10d",
+    "auto_discovered": true,
+    "hmc_path": "\\\\?\\C:\\github\\poiesis\\small-livestock-shelter\\dist\\small-livestock-shelter.hmc",
+    "hmc_sha256": "e081710e0579995edd9ee38011678db536e8f87f59632b07453f3cc7e9830ac2",
+    "requested": 0,
+    "resident": 0
   },
   "views": [
     {
-      "bytes": 356253,
+      "bytes": 699659,
       "camera_distance_applied": 8.558733940124512,
       "camera_distance_requested": 8.558733940124512,
       "camera_pitch": 0.2800000011920929,
@@ -80,12 +85,12 @@
       ],
       "camera_yaw": 0.7200000286102295,
       "file": "three-quarter-view-assumed.png",
-      "height": 2048,
-      "sha256": "2b1e1d7dab672d681e8e63b8324b592e2ac881302ea9b6a89b887bfadff96b00",
-      "width": 2048
+      "height": 768,
+      "sha256": "dd50d9e2bb21e8124dfbef839575fcae7302bb1d4e6198389df1c62e0ac55be2",
+      "width": 768
     },
     {
-      "bytes": 187259,
+      "bytes": 681531,
       "camera_distance_applied": 8.558733940124512,
       "camera_distance_requested": 8.558733940124512,
       "camera_pitch": 0.11999999731779099,
@@ -96,12 +101,12 @@
       ],
       "camera_yaw": 1.5707963705062866,
       "file": "side-view-assumed.png",
-      "height": 2048,
-      "sha256": "3fee720f996696eafa1e0e8cb8a44b3cce14897308b462a52834ddbfb67d8ca7",
-      "width": 2048
+      "height": 768,
+      "sha256": "418afbef28b519778421e1442d3b28c6cf42d1a52b9057889e06b83f9f394215",
+      "width": 768
     },
     {
-      "bytes": 245173,
+      "bytes": 675572,
       "camera_distance_applied": 8.558733940124512,
       "camera_distance_requested": 8.558733940124512,
       "camera_pitch": 0.11999999731779099,
@@ -112,9 +117,9 @@
       ],
       "camera_yaw": 0.0,
       "file": "front-view-assumed.png",
-      "height": 2048,
-      "sha256": "70561fc685504894f0b775a175916b6677b219b5dd1121d63c645d727e70af75",
-      "width": 2048
+      "height": 768,
+      "sha256": "c76bf19876b281715ab69cdd24c654599dd1ce63dbcde0c6ff3cb5201f5f3d94",
+      "width": 768
     }
   ]
 }
